@@ -67,6 +67,10 @@
               allow read: if true;
               allow write: if tem("produtos");
             }
+            match /banners/{docId} {
+              allow read: if true;
+              allow write: if tem("banner");
+            }
             match /leads/{docId} {
               allow create: if true;
               allow read, update, delete: if tem("mensagens");
