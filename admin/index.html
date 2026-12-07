@@ -258,16 +258,9 @@
   .bn-seg button.on { background: var(--blue); color: #fff; }
   .bn-prev-wrap { background: #f2f4f6; border-radius: 10px; padding: 1rem; display: flex; justify-content: center; }
   .bn-prev-wrap .bn-prev { width: 100%; max-width: 1136px; }
-  .bn-prev-wrap.bn-mobile .bn-prev { max-width: 360px; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 190px; gap: .7rem; }
-  .bn-prev { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 112px; padding: 1rem 1.6rem; border-radius: 12px; overflow: hidden; isolation: isolate; color: #fff; background: linear-gradient(120deg, #0166AC, #01497d); }
-  .bn-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .bn-ov { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,18,30,.78) 0%, rgba(7,18,30,.45) 55%, rgba(7,18,30,.12) 100%); }
-  .bn-escuro { color: #14202b; }
-  .bn-escuro .bn-ov { background: linear-gradient(90deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.55) 55%, rgba(255,255,255,.1) 100%); }
-  .bn-noimg .bn-ov { display: none; }
-  .bn-txt b { display: block; font-size: 1.15rem; line-height: 1.2; }
-  .bn-txt span { display: block; font-size: .875rem; margin-top: .25rem; opacity: .92; }
-  .bn-btn { flex: 0 0 auto; background: #FE7900; color: #fff; font-size: .8125rem; font-weight: 600; padding: .55rem 1.1rem; border-radius: 9999px; }
+  .bn-prev { position: relative; border-radius: 12px; overflow: hidden; line-height: 0; background: #e9edf1; }
+  .bn-img { display: block; width: 100%; height: auto; }
+  .bn-empty { line-height: 1.4; text-align: center; color: #6b6d6e; font-size: .85rem; padding: 2.2rem 1rem; }
   .bn-hint { font-size: .75rem; color: #b26a00; margin-top: .6rem; min-height: 1rem; }
   .bn-switch { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
   .bn-switch input { width: 18px; height: 18px; margin-top: .15rem; accent-color: var(--blue); }
@@ -433,7 +426,7 @@
       <div class="row-head">
         <div>
           <h2>Banner da Home</h2>
-          <p class="sub">Faixa de promoção exibida logo abaixo do topo da Home, na largura do site. Use para campanhas, promoções e avisos.</p>
+          <p class="sub">Imagem de destaque exibida logo abaixo do topo da Home, na largura do site, no computador e no celular. Use para campanhas e promoções.</p>
         </div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn-sm" id="bnRemove" type="button">Remover banner</button>
@@ -446,11 +439,7 @@
       <div class="bn-card">
         <div class="bn-prev-head">
           <b>Prévia</b>
-          <div class="bn-seg" id="bnSeg">
-            <button type="button" class="on" data-view="desktop">Computador</button>
-            <button type="button" data-view="mobile">Celular</button>
-          </div>
-        </div>
+                  </div>
         <div class="bn-prev-wrap" id="bnPrevWrap"><div class="bn-prev" id="bnPrev"></div></div>
         <div class="bn-hint" id="bnHint"></div>
       </div>
@@ -458,40 +447,18 @@
       <div class="bn-card">
         <label class="bn-switch"><input type="checkbox" id="bnAtivo"><span><b>Banner ativo</b><small>Desligado, o banner não aparece na Home (o conteúdo fica salvo).</small></span></label>
 
-        <div class="grid2" style="margin-top:1.1rem">
-          <div class="fld">
-            <label>Imagem para computador</label>
-            <div class="uploader" id="bnUpZone"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 1920 × 192 px (faixa larga, proporção 10:1)</div><input type="file" id="bnFile" accept="image/*"></div>
-            <div class="prog" id="bnProg"><div class="bar"></div></div>
-            <div class="thumbs-edit wide" id="bnThumb"></div>
-          </div>
-          <div class="fld">
-            <label>Imagem para celular (opcional)</label>
-            <div class="uploader" id="bnUpZoneM"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 800 × 400 px (proporção 2:1). Sem ela, usa a do computador.</div><input type="file" id="bnFileM" accept="image/*"></div>
-            <div class="prog" id="bnProgM"><div class="bar"></div></div>
-            <div class="thumbs-edit wide" id="bnThumbM"></div>
-          </div>
+        <div class="fld" style="margin-top:1.1rem">
+          <label>Imagem do banner</label>
+          <div class="uploader" id="bnUpZone"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 1920 × 300 px (faixa larga, proporção 6,4:1). A mesma imagem aparece no computador e no celular.</div><input type="file" id="bnFile" accept="image/*"></div>
+          <div class="prog" id="bnProg"><div class="bar"></div></div>
+          <div class="thumbs-edit wide" id="bnThumb"></div>
         </div>
 
         <div class="grid2">
-          <div class="fld"><label>Título</label><input id="bnTitle" maxlength="80" placeholder="Ex: Promoção de fim de ano em máquinas seminovas"></div>
-          <div class="fld"><label>Subtítulo</label><input id="bnSubtitle" maxlength="140" placeholder="Ex: Condições especiais até 31/12"></div>
-        </div>
-        <div class="grid2">
-          <div class="fld"><label>Texto do botão (opcional)</label><input id="bnBtnText" maxlength="24" placeholder="Ex: Saiba mais"></div>
-          <div class="fld"><label>Link do botão (opcional)</label><input id="bnBtnUrl" placeholder="Ex: https://... ou maquinas.html"></div>
-        </div>
-        <div class="grid2">
-          <div class="fld">
-            <label>Cor do texto</label>
-            <select id="bnTone">
-              <option value="claro">Texto branco (para imagens escuras)</option>
-              <option value="escuro">Texto escuro (para imagens claras)</option>
-            </select>
-          </div>
+          <div class="fld"><label>Link ao clicar na imagem (opcional)</label><input id="bnBtnUrl" placeholder="Ex: https://... ou maquinas.html"></div>
           <div class="fld"><label>Exibir até (opcional)</label><input type="date" id="bnUntil"></div>
         </div>
-        <p class="bn-note">O botão só aparece quando tem texto e link. Sem link, o banner fica só informativo. Se preencher a data, o banner some sozinho depois dela.</p>
+        <p class="bn-note">Sem link, a imagem fica só informativa. Se preencher a data, o banner some sozinho depois dela. Coloque o texto e o visual dentro da própria imagem.</p>
       </div>
     </div>
     <!-- ===================== FIM PAINEL BANNER ===================== -->
@@ -1646,7 +1613,7 @@
   /* ============================================================
      BANNER DA HOME — documento único banners/home
      ============================================================ */
-  let bannerImg = "", bannerImgM = "";
+  let bannerImg = "";
   const bannerRef = () => db.collection("banners").doc("home");
 
   // Aceita só http(s), mailto, tel, âncoras e caminhos do próprio site. Bloqueia "javascript:" etc.
@@ -1662,59 +1629,35 @@
   function readBannerForm(){
     return {
       ativo: $("bnAtivo").checked,
-      title: $("bnTitle").value.trim(),
-      subtitle: $("bnSubtitle").value.trim(),
-      buttonText: $("bnBtnText").value.trim(),
       buttonUrl: $("bnBtnUrl").value.trim(),
-      textTone: $("bnTone").value,
       until: $("bnUntil").value || ""
     };
   }
 
   function renderBannerThumbs(){
-    const mk = (id, url, clear) => {
-      $(id).innerHTML = url ? `<div class="t"><img src="${imgSrc(url)}"><button class="del" type="button">×</button></div>` : "";
-      const b = $(id).querySelector(".del");
-      if (b) b.onclick = () => { clear(); renderBannerThumbs(); renderBannerPreview(); };
-    };
-    mk("bnThumb", bannerImg, () => { bannerImg = ""; });
-    mk("bnThumbM", bannerImgM, () => { bannerImgM = ""; });
+    $("bnThumb").innerHTML = bannerImg ? `<div class="t"><img src="${imgSrc(bannerImg)}"><button class="del" type="button">×</button></div>` : "";
+    const b = $("bnThumb").querySelector(".del");
+    if (b) b.onclick = () => { bannerImg = ""; renderBannerThumbs(); renderBannerPreview(); };
   }
 
   function renderBannerPreview(){
     const d = readBannerForm();
-    const mobile = $("bnPrevWrap").classList.contains("bn-mobile");
-    const img = (mobile && bannerImgM) ? bannerImgM : bannerImg;
-    const tone = img ? d.textTone : "claro";
-    const link = safeLink(d.buttonUrl);
-    const showBtn = d.buttonText && link;
-    const empty = !img && !d.title && !d.subtitle;
-    $("bnPrev").className = "bn-prev bn-" + tone + (img ? "" : " bn-noimg");
-    $("bnPrev").innerHTML =
-      (img ? `<img class="bn-img" src="${imgSrc(img)}" alt="">` : "") +
-      '<div class="bn-ov"></div>' +
-      '<div class="bn-txt">' +
-        (empty ? '<b>Prévia do banner</b><span>Envie uma imagem e preencha o título para ver como fica.</span>' :
-          ((d.title ? `<b>${esc(d.title)}</b>` : "") + (d.subtitle ? `<span>${esc(d.subtitle)}</span>` : ""))) +
-      '</div>' +
-      (showBtn ? `<span class="bn-btn">${esc(d.buttonText)}</span>` : "");
+    $("bnPrev").className = "bn-prev" + (bannerImg ? "" : " bn-noimg");
+    $("bnPrev").innerHTML = bannerImg
+      ? `<img class="bn-img" src="${imgSrc(bannerImg)}" alt="">`
+      : '<div class="bn-empty">Envie uma imagem para ver a prévia do banner.</div>';
     let hint = "";
-    if (d.buttonText && !link) hint = "O botão não aparece: falta um link válido (ex: https://... ou maquinas.html).";
-    else if (!d.buttonText && link) hint = "O botão não aparece: falta o texto do botão.";
+    if (d.buttonUrl && !safeLink(d.buttonUrl)) hint = "O link não é válido (ex: https://... ou maquinas.html). Ele será ignorado.";
+    else if (!bannerImg) hint = "Sem imagem, o banner não aparece na Home.";
     else if (!d.ativo) hint = "Banner desligado: não aparece na Home até você ativar.";
     $("bnHint").textContent = hint;
   }
 
   function fillBanner(d){
     $("bnAtivo").checked = d.ativo === true;
-    $("bnTitle").value = d.title || "";
-    $("bnSubtitle").value = d.subtitle || "";
-    $("bnBtnText").value = d.buttonText || "";
     $("bnBtnUrl").value = d.buttonUrl || "";
-    $("bnTone").value = d.textTone === "escuro" ? "escuro" : "claro";
     $("bnUntil").value = d.until || "";
     bannerImg = d.imageUrl || "";
-    bannerImgM = d.imageMobileUrl || "";
     renderBannerThumbs();
     renderBannerPreview();
   }
@@ -1728,14 +1671,12 @@
 
   async function saveBanner(){
     const d = readBannerForm();
-    if (!bannerImg && !d.title) return msg($("bnMsg"), "Adicione uma imagem ou um título para o banner.", "err");
-    if (d.buttonUrl && !safeLink(d.buttonUrl)) return msg($("bnMsg"), "O link do botão não é válido. Use https://... ou um endereço do site, como maquinas.html.", "err");
-    if ((bannerImg.length + bannerImgM.length) > 900 * 1024) return msg($("bnMsg"), "As imagens ficaram pesadas demais juntas. Use imagens menores ou remova a de celular.", "err");
+    if (!bannerImg) return msg($("bnMsg"), "Envie uma imagem para o banner.", "err");
+    if (d.buttonUrl && !safeLink(d.buttonUrl)) return msg($("bnMsg"), "O link não é válido. Use https://... ou um endereço do site, como maquinas.html.", "err");
+    if (bannerImg.length > 900 * 1024) return msg($("bnMsg"), "A imagem ficou pesada demais. Use uma imagem menor ou mais simples.", "err");
     const data = {
-      ativo: d.ativo, title: d.title, subtitle: d.subtitle,
-      buttonText: d.buttonText, buttonUrl: safeLink(d.buttonUrl),
-      textTone: d.textTone, until: d.until,
-      imageUrl: bannerImg, imageMobileUrl: bannerImgM,
+      ativo: d.ativo, buttonUrl: safeLink(d.buttonUrl), until: d.until,
+      imageUrl: bannerImg,
       updatedAt: ts(), updatedBy: me.email
     };
     try {
@@ -1786,17 +1727,11 @@
   function wireBanner(){
     $("bnSave").onclick = saveBanner;
     $("bnRemove").onclick = removeBanner;
-    ["bnAtivo","bnTitle","bnSubtitle","bnBtnText","bnBtnUrl","bnTone","bnUntil"].forEach(id => {
+    ["bnAtivo","bnBtnUrl","bnUntil"].forEach(id => {
       $(id).addEventListener("input", renderBannerPreview);
       $(id).addEventListener("change", renderBannerPreview);
     });
-    $("bnSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
-      $("bnSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-      $("bnPrevWrap").classList.toggle("bn-mobile", b.dataset.view === "mobile");
-      renderBannerPreview();
-    });
-    wireBannerUpload("bnUpZone", "bnFile", "bnProg", 1920, 480 * 1024, (u) => { bannerImg = u; });
-    wireBannerUpload("bnUpZoneM", "bnFileM", "bnProgM", 800, 300 * 1024, (u) => { bannerImgM = u; });
+    wireBannerUpload("bnUpZone", "bnFile", "bnProg", 1920, 700 * 1024, (u) => { bannerImg = u; });
   }
 
   /* ============================================================

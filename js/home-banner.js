@@ -1,5 +1,6 @@
 // Banner de promoção da Home: lê o documento banners/home (editado no admin, menu Banner).
-// Fica escondido se não existir, estiver desligado, vencido ou sem conteúdo.
+// Banner só de imagem (uma imagem para computador e celular), com link opcional.
+// Fica escondido se não existir, estiver desligado, vencido ou sem imagem.
 document.addEventListener('DOMContentLoaded', function () {
   var sec = document.getElementById('promo-banner');
   var slot = document.getElementById('promo-slot');
@@ -36,29 +37,22 @@ document.addEventListener('DOMContentLoaded', function () {
     if (d.ativo !== true) return;
     if (d.until && today() > d.until) return;
 
-    var img = safeImg(d.imageUrl), imgM = safeImg(d.imageMobileUrl);
-    var title = String(d.title || '').trim(), sub = String(d.subtitle || '').trim();
-    if (!img && !title && !sub) return;
+    var src = safeImg(d.imageUrl);
+    if (!src) return;
 
-    var tone = (img && d.textTone === 'escuro') ? 'escuro' : 'claro';
-    var bar = el('div', 'promo-bar promo-' + tone + (img ? '' : ' promo-noimg') + (imgM ? ' has-mimg' : ''));
-
-    if (img) { var i1 = el('img', 'promo-img promo-img-d'); i1.src = img; i1.alt = ''; i1.decoding = 'async'; bar.appendChild(i1); }
-    if (imgM) { var i2 = el('img', 'promo-img promo-img-m'); i2.src = imgM; i2.alt = ''; i2.decoding = 'async'; bar.appendChild(i2); }
-    bar.appendChild(el('div', 'promo-ov'));
-
-    var txt = el('div', 'promo-txt');
-    if (title) txt.appendChild(el('div', 'promo-title', title));
-    if (sub) txt.appendChild(el('p', 'promo-sub', sub));
-    bar.appendChild(txt);
-
-    var link = safeLink(d.buttonUrl), label = String(d.buttonText || '').trim();
-    if (link && label) {
-      var a = el('a', 'btn btn-primary btn-sm promo-btn', label);
-      a.href = link;
-      if (/^https?:/i.test(link) && link.indexOf(location.host) === -1) { a.target = '_blank'; a.rel = 'noopener'; }
-      bar.appendChild(a);
+    // Só imagem. Se houver link, a imagem inteira vira clicável.
+    var link = safeLink(d.buttonUrl);
+    var bar;
+    if (link) {
+      bar = el('a', 'promo-bar promo-link');
+      bar.href = link;
+      if (/^https?:/i.test(link) && link.indexOf(location.host) === -1) { bar.target = '_blank'; bar.rel = 'noopener'; }
+    } else {
+      bar = el('div', 'promo-bar');
     }
+    var im = el('img', 'promo-img');
+    im.src = src; im.alt = String(d.alt || 'Destaque Meccal'); im.decoding = 'async';
+    bar.appendChild(im);
 
     slot.appendChild(bar);
     sec.style.display = '';
