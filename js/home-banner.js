@@ -1,5 +1,5 @@
 // Banner de promoção da Home: lê o documento banners/home (editado no admin, menu Banner).
-// Banner só de imagem (uma imagem para computador e celular), com link opcional.
+// Até dois banners só de imagem (mesma imagem no computador e no celular), com link opcional.
 // Fica escondido se não existir, estiver desligado, vencido ou sem imagem.
 document.addEventListener('DOMContentLoaded', function () {
   var sec = document.getElementById('promo-banner');
@@ -31,12 +31,10 @@ document.addEventListener('DOMContentLoaded', function () {
     return e;
   }
 
-  MC.db.collection('banners').doc('home').get().then(function (snap) {
-    if (!snap.exists) return;
-    var d = snap.data() || {};
-    if (d.ativo !== true) return;
+  // Dois banners, um embaixo do outro: documentos banners/home e banners/home2
+  function render(d) {
+    if (!d || d.ativo !== true) return;
     if (d.until && today() > d.until) return;
-
     var src = safeImg(d.imageUrl);
     if (!src) return;
 
@@ -53,9 +51,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var im = el('img', 'promo-img');
     im.src = src; im.alt = String(d.alt || 'Destaque Meccal'); im.decoding = 'async';
     bar.appendChild(im);
-
     slot.appendChild(bar);
     sec.style.display = '';
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('in'); }); });
-  }).catch(function (err) { console.error(err); });
+  }
+
+  var col = MC.db.collection('banners');
+  Promise.all(['home', 'home2'].map(function (id) {
+    return col.doc(id).get().then(function (snap) { return snap.exists ? (snap.data() || {}) : null; })
+      .catch(function (err) { console.error(err); return null; });
+  })).then(function (docs) {
+    docs.forEach(render);   // mantém a ordem: Banner 1 e depois Banner 2
+  });
 });

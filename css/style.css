@@ -812,6 +812,7 @@ nav.mainnav a.nav-cta{display:inline-flex;align-items:center;gap:8px;}
 
 /* ---------- Home: banner de promoção (menu Banner do admin) ---------- */
 .promo-section{padding:26px 0;}
+#promo-slot{display:flex;flex-direction:column;gap:14px;}
 .promo-bar{display:block;position:relative;border-radius:var(--r-lg);overflow:hidden;line-height:0;background:#e9edf1;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;}
 .promo-bar.in{opacity:1;transform:none;}
 .promo-img{display:block;width:100%;height:auto;}
@@ -820,6 +821,7 @@ a.promo-link:hover{box-shadow:0 8px 24px rgba(8,30,50,.18);}
 a.promo-link:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
 @media (max-width:700px){
   .promo-section{padding:18px 0;}
+  #promo-slot{gap:10px;}
   .promo-bar{border-radius:12px;}
 }
 @media (prefers-reduced-motion:reduce){.promo-bar{transition:none;transform:none;}}

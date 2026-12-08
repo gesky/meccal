@@ -251,6 +251,10 @@
   }
 
   /* Banner da Home */
+  .bn-block { margin-top: 1.4rem; }
+  .bn-block-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .bn-block-head h3 { margin: 0; font-size: 1.05rem; }
+  .bn-block-head .sub { margin: .15rem 0 0; font-size: .8125rem; color: #6b6d6e; }
   .bn-card { background: #fff; border: 1px solid var(--admin-border); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
   .bn-prev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; font-size: .875rem; }
   .bn-seg { display: inline-flex; border: 1px solid var(--admin-border); border-radius: 8px; overflow: hidden; }
@@ -421,44 +425,63 @@
     </div>
     <!-- ===================== FIM PAINEL PRODUTOS ===================== -->
 
-    <!-- ===================== PAINEL BANNER (faixa de promoção da Home) ===================== -->
+    <!-- ===================== PAINEL BANNER (imagens de destaque da Home) ===================== -->
     <div class="panel" id="panel-banner">
       <div class="row-head">
         <div>
-          <h2>Banner da Home</h2>
-          <p class="sub">Imagem de destaque exibida logo abaixo do topo da Home, na largura do site, no computador e no celular. Use para campanhas e promoções.</p>
-        </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn-sm" id="bnRemove" type="button">Remover banner</button>
-          <button class="btn-sm-solid" id="bnSave" type="button">Salvar banner</button>
+          <h2>Banners da Home</h2>
+          <p class="sub">Imagens de destaque exibidas logo abaixo do topo da Home, uma embaixo da outra, na largura do site. Cada banner é independente: ligue só os que quiser mostrar. Sem link, a imagem fica só informativa. Se preencher a data, o banner some sozinho depois dela.</p>
         </div>
       </div>
-
-      <div id="bnMsg" class="msg"></div>
-
-      <div class="bn-card">
-        <div class="bn-prev-head">
-          <b>Prévia</b>
-                  </div>
-        <div class="bn-prev-wrap" id="bnPrevWrap"><div class="bn-prev" id="bnPrev"></div></div>
-        <div class="bn-hint" id="bnHint"></div>
+      <div class="bn-block" data-bn="1">
+        <div class="bn-block-head">
+          <div><h3>Banner 1</h3><p class="sub">Aparece primeiro, logo abaixo do topo da Home.</p></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn-sm" id="bnRemove1" type="button">Remover</button>
+            <button class="btn-sm-solid" id="bnSave1" type="button">Salvar</button>
+          </div>
+        </div>
+        <div id="bnMsg1" class="msg"></div>
+        <div class="bn-card">
+          <label class="bn-switch"><input type="checkbox" id="bnAtivo1"><span><b>Ativo</b><small>Desligado, não aparece na Home (a imagem fica salva).</small></span></label>
+          <div class="bn-prev-wrap" style="margin-top:1rem"><div class="bn-prev" id="bnPrev1"></div></div>
+          <div class="bn-hint" id="bnHint1"></div>
+          <div class="fld" style="margin-top:.6rem">
+            <label>Imagem</label>
+            <div class="uploader" id="bnUpZone1"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 1920 × 300 px (proporção 6,4:1). A mesma imagem aparece no computador e no celular.</div><input type="file" id="bnFile1" accept="image/*"></div>
+            <div class="prog" id="bnProg1"><div class="bar"></div></div>
+            <div class="thumbs-edit wide" id="bnThumb1"></div>
+          </div>
+          <div class="grid2">
+            <div class="fld"><label>Link ao clicar na imagem (opcional)</label><input id="bnBtnUrl1" placeholder="Ex: https://... ou maquinas.html"></div>
+            <div class="fld"><label>Exibir até (opcional)</label><input type="date" id="bnUntil1"></div>
+          </div>
+        </div>
       </div>
-
-      <div class="bn-card">
-        <label class="bn-switch"><input type="checkbox" id="bnAtivo"><span><b>Banner ativo</b><small>Desligado, o banner não aparece na Home (o conteúdo fica salvo).</small></span></label>
-
-        <div class="fld" style="margin-top:1.1rem">
-          <label>Imagem do banner</label>
-          <div class="uploader" id="bnUpZone"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 1920 × 300 px (faixa larga, proporção 6,4:1). A mesma imagem aparece no computador e no celular.</div><input type="file" id="bnFile" accept="image/*"></div>
-          <div class="prog" id="bnProg"><div class="bar"></div></div>
-          <div class="thumbs-edit wide" id="bnThumb"></div>
+      <div class="bn-block" data-bn="2">
+        <div class="bn-block-head">
+          <div><h3>Banner 2</h3><p class="sub">Aparece embaixo do Banner 1. Ideal para avisos, como recesso de fim de ano.</p></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn-sm" id="bnRemove2" type="button">Remover</button>
+            <button class="btn-sm-solid" id="bnSave2" type="button">Salvar</button>
+          </div>
         </div>
-
-        <div class="grid2">
-          <div class="fld"><label>Link ao clicar na imagem (opcional)</label><input id="bnBtnUrl" placeholder="Ex: https://... ou maquinas.html"></div>
-          <div class="fld"><label>Exibir até (opcional)</label><input type="date" id="bnUntil"></div>
+        <div id="bnMsg2" class="msg"></div>
+        <div class="bn-card">
+          <label class="bn-switch"><input type="checkbox" id="bnAtivo2"><span><b>Ativo</b><small>Desligado, não aparece na Home (a imagem fica salva).</small></span></label>
+          <div class="bn-prev-wrap" style="margin-top:1rem"><div class="bn-prev" id="bnPrev2"></div></div>
+          <div class="bn-hint" id="bnHint2"></div>
+          <div class="fld" style="margin-top:.6rem">
+            <label>Imagem</label>
+            <div class="uploader" id="bnUpZone2"><div class="hint">Clique para enviar a imagem<br>Tamanho ideal: 1920 × 300 px (proporção 6,4:1). A mesma imagem aparece no computador e no celular.</div><input type="file" id="bnFile2" accept="image/*"></div>
+            <div class="prog" id="bnProg2"><div class="bar"></div></div>
+            <div class="thumbs-edit wide" id="bnThumb2"></div>
+          </div>
+          <div class="grid2">
+            <div class="fld"><label>Link ao clicar na imagem (opcional)</label><input id="bnBtnUrl2" placeholder="Ex: https://... ou maquinas.html"></div>
+            <div class="fld"><label>Exibir até (opcional)</label><input type="date" id="bnUntil2"></div>
+          </div>
         </div>
-        <p class="bn-note">Sem link, a imagem fica só informativa. Se preencher a data, o banner some sozinho depois dela. Coloque o texto e o visual dentro da própria imagem.</p>
       </div>
     </div>
     <!-- ===================== FIM PAINEL BANNER ===================== -->
@@ -702,7 +725,7 @@
           <label class="perm-item"><input type="checkbox" data-perm="mensagens"><span><b>Mensagens</b><small>Contatos recebidos pelo site</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="maquinas"><span><b>Máquinas</b><small>Cadastrar e editar o catálogo de máquinas</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="produtos"><span><b>Produtos</b><small>Cadastrar e editar peças de reposição</small></span></label>
-          <label class="perm-item"><input type="checkbox" data-perm="banner"><span><b>Banner da Home</b><small>Editar a faixa de promoção da página inicial</small></span></label>
+          <label class="perm-item"><input type="checkbox" data-perm="banner"><span><b>Banners da Home</b><small>Editar a faixa de promoção da página inicial</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="usuarios"><span><b>Usuários &amp; Permissões</b><small>Criar usuários e definir o acesso de cada um</small></span></label>
         </div>
       </div>
@@ -727,7 +750,7 @@
           <label class="perm-item"><input type="checkbox" data-perm="mensagens"><span><b>Mensagens</b><small>Contatos recebidos pelo site</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="maquinas"><span><b>Máquinas</b><small>Cadastrar e editar o catálogo de máquinas</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="produtos"><span><b>Produtos</b><small>Cadastrar e editar peças de reposição</small></span></label>
-          <label class="perm-item"><input type="checkbox" data-perm="banner"><span><b>Banner da Home</b><small>Editar a faixa de promoção da página inicial</small></span></label>
+          <label class="perm-item"><input type="checkbox" data-perm="banner"><span><b>Banners da Home</b><small>Editar a faixa de promoção da página inicial</small></span></label>
           <label class="perm-item"><input type="checkbox" data-perm="usuarios"><span><b>Usuários &amp; Permissões</b><small>Criar usuários e definir o acesso de cada um</small></span></label>
         </div>
       </div>
@@ -863,7 +886,7 @@
     // Sorteio e Artigos não são usados pela Meccal por enquanto (ver nota no HTML acima).
     if (can("catalog")) { loadCatalog(); wireCatalogModal(); }
     if (can("products")) { loadProducts(); wireProductModal(); }
-    if (can("banner")) { loadBanner(); wireBanner(); }
+    if (can("banner")) { loadBanner(1); loadBanner(2); wireBanner(); }
     if (can("leads")) loadLeads();
     if (can("leads")) $("exportLeadsBtn").onclick = exportLeadsCSV;
     if (can("users")) loadUsers();
@@ -1611,10 +1634,11 @@
   }
 
   /* ============================================================
-     BANNER DA HOME — documento único banners/home
+     BANNERS DA HOME — dois documentos: banners/home (Banner 1) e banners/home2 (Banner 2)
      ============================================================ */
-  let bannerImg = "";
-  const bannerRef = () => db.collection("banners").doc("home");
+  const BN_DOC = { 1: "home", 2: "home2" };
+  const bannerImg = { 1: "", 2: "" };
+  const bannerRef = (n) => db.collection("banners").doc(BN_DOC[n]);
 
   // Aceita só http(s), mailto, tel, âncoras e caminhos do próprio site. Bloqueia "javascript:" etc.
   function safeLink(u){
@@ -1626,72 +1650,73 @@
     return "";
   }
 
-  function readBannerForm(){
+  function readBannerForm(n){
     return {
-      ativo: $("bnAtivo").checked,
-      buttonUrl: $("bnBtnUrl").value.trim(),
-      until: $("bnUntil").value || ""
+      ativo: $("bnAtivo" + n).checked,
+      buttonUrl: $("bnBtnUrl" + n).value.trim(),
+      until: $("bnUntil" + n).value || ""
     };
   }
 
-  function renderBannerThumbs(){
-    $("bnThumb").innerHTML = bannerImg ? `<div class="t"><img src="${imgSrc(bannerImg)}"><button class="del" type="button">×</button></div>` : "";
-    const b = $("bnThumb").querySelector(".del");
-    if (b) b.onclick = () => { bannerImg = ""; renderBannerThumbs(); renderBannerPreview(); };
+  function renderBannerThumbs(n){
+    const box = $("bnThumb" + n);
+    box.innerHTML = bannerImg[n] ? `<div class="t"><img src="${imgSrc(bannerImg[n])}"><button class="del" type="button">×</button></div>` : "";
+    const b = box.querySelector(".del");
+    if (b) b.onclick = () => { bannerImg[n] = ""; renderBannerThumbs(n); renderBannerPreview(n); };
   }
 
-  function renderBannerPreview(){
-    const d = readBannerForm();
-    $("bnPrev").className = "bn-prev" + (bannerImg ? "" : " bn-noimg");
-    $("bnPrev").innerHTML = bannerImg
-      ? `<img class="bn-img" src="${imgSrc(bannerImg)}" alt="">`
+  function renderBannerPreview(n){
+    const d = readBannerForm(n), img = bannerImg[n];
+    $("bnPrev" + n).className = "bn-prev" + (img ? "" : " bn-noimg");
+    $("bnPrev" + n).innerHTML = img
+      ? `<img class="bn-img" src="${imgSrc(img)}" alt="">`
       : '<div class="bn-empty">Envie uma imagem para ver a prévia do banner.</div>';
     let hint = "";
     if (d.buttonUrl && !safeLink(d.buttonUrl)) hint = "O link não é válido (ex: https://... ou maquinas.html). Ele será ignorado.";
-    else if (!bannerImg) hint = "Sem imagem, o banner não aparece na Home.";
+    else if (!img) hint = "Sem imagem, o banner não aparece na Home.";
     else if (!d.ativo) hint = "Banner desligado: não aparece na Home até você ativar.";
-    $("bnHint").textContent = hint;
+    $("bnHint" + n).textContent = hint;
   }
 
-  function fillBanner(d){
-    $("bnAtivo").checked = d.ativo === true;
-    $("bnBtnUrl").value = d.buttonUrl || "";
-    $("bnUntil").value = d.until || "";
-    bannerImg = d.imageUrl || "";
-    renderBannerThumbs();
-    renderBannerPreview();
+  function fillBanner(n, d){
+    $("bnAtivo" + n).checked = d.ativo === true;
+    $("bnBtnUrl" + n).value = d.buttonUrl || "";
+    $("bnUntil" + n).value = d.until || "";
+    bannerImg[n] = d.imageUrl || "";
+    renderBannerThumbs(n);
+    renderBannerPreview(n);
   }
 
-  async function loadBanner(){
+  async function loadBanner(n){
     try {
-      const snap = await bannerRef().get();
-      fillBanner(snap.exists ? snap.data() : {});
-    } catch(e) { msg($("bnMsg"), "Não foi possível carregar o banner: " + e.message, "err"); }
+      const snap = await bannerRef(n).get();
+      fillBanner(n, snap.exists ? snap.data() : {});
+    } catch(e) { msg($("bnMsg" + n), "Não foi possível carregar o banner: " + e.message, "err"); }
   }
 
-  async function saveBanner(){
-    const d = readBannerForm();
-    if (!bannerImg) return msg($("bnMsg"), "Envie uma imagem para o banner.", "err");
-    if (d.buttonUrl && !safeLink(d.buttonUrl)) return msg($("bnMsg"), "O link não é válido. Use https://... ou um endereço do site, como maquinas.html.", "err");
-    if (bannerImg.length > 900 * 1024) return msg($("bnMsg"), "A imagem ficou pesada demais. Use uma imagem menor ou mais simples.", "err");
+  async function saveBanner(n){
+    const d = readBannerForm(n), img = bannerImg[n], m = $("bnMsg" + n);
+    if (!img) return msg(m, "Envie uma imagem para o banner.", "err");
+    if (d.buttonUrl && !safeLink(d.buttonUrl)) return msg(m, "O link não é válido. Use https://... ou um endereço do site, como maquinas.html.", "err");
+    if (img.length > 900 * 1024) return msg(m, "A imagem ficou pesada demais. Use uma imagem menor ou mais simples.", "err");
     const data = {
       ativo: d.ativo, buttonUrl: safeLink(d.buttonUrl), until: d.until,
-      imageUrl: bannerImg,
+      imageUrl: img,
       updatedAt: ts(), updatedBy: me.email
     };
     try {
-      await bannerRef().set(data);
-      msg($("bnMsg"), d.ativo ? "Banner salvo. Ele já aparece na Home." : "Banner salvo, mas está desligado e não aparece na Home.", "ok");
-    } catch(e) { msg($("bnMsg"), e.message, "err"); }
+      await bannerRef(n).set(data);
+      msg(m, d.ativo ? "Banner " + n + " salvo. Ele já aparece na Home." : "Banner " + n + " salvo, mas está desligado e não aparece na Home.", "ok");
+    } catch(e) { msg(m, e.message, "err"); }
   }
 
-  async function removeBanner(){
-    if (!confirm("Remover o banner? Ele some da Home e o conteúdo é apagado.")) return;
+  async function removeBanner(n){
+    if (!confirm("Remover o Banner " + n + "? Ele some da Home e a imagem é apagada.")) return;
     try {
-      await bannerRef().delete();
-      fillBanner({});
-      msg($("bnMsg"), "Banner removido.", "ok");
-    } catch(e) { msg($("bnMsg"), e.message, "err"); }
+      await bannerRef(n).delete();
+      fillBanner(n, {});
+      msg($("bnMsg" + n), "Banner " + n + " removido.", "ok");
+    } catch(e) { msg($("bnMsg" + n), e.message, "err"); }
   }
 
   // Comprime a imagem e tenta qualidades menores até caber no limite de tamanho
@@ -1703,17 +1728,18 @@
     return null;
   }
 
-  function wireBannerUpload(zoneId, fileId, progId, maxW, maxBytes, setUrl){
-    $(zoneId).onclick = (e) => { if (e.target.tagName !== "INPUT") $(fileId).click(); };
-    $(fileId).onchange = async (e) => {
+  function wireBannerUpload(n){
+    const zone = $("bnUpZone" + n), file = $("bnFile" + n), progId = "bnProg" + n;
+    zone.onclick = (e) => { if (e.target.tagName !== "INPUT") file.click(); };
+    file.onchange = async (e) => {
       const f = e.target.files[0]; e.target.value = "";
       if (!f) return;
-      const onUrl = (url) => { setUrl(url); renderBannerThumbs(); renderBannerPreview(); };
+      const onUrl = (url) => { bannerImg[n] = url; renderBannerThumbs(n); renderBannerPreview(n); };
       if (MC.IMAGE_MODE === "inline" || !storage) {
         const prog = $(progId), bar = prog.querySelector(".bar");
         prog.classList.add("show"); bar.style.width = "40%";
         try {
-          const url = await bannerCompress(f, maxW, maxBytes);
+          const url = await bannerCompress(f, 1920, 700 * 1024);
           if (url) onUrl(url); else alert("Imagem pesada demais mesmo após compressão. Tente uma imagem menor ou mais simples.");
         } catch(err) { alert("Erro ao processar a imagem."); }
         bar.style.width = "100%";
@@ -1725,13 +1751,15 @@
   }
 
   function wireBanner(){
-    $("bnSave").onclick = saveBanner;
-    $("bnRemove").onclick = removeBanner;
-    ["bnAtivo","bnBtnUrl","bnUntil"].forEach(id => {
-      $(id).addEventListener("input", renderBannerPreview);
-      $(id).addEventListener("change", renderBannerPreview);
+    [1, 2].forEach(n => {
+      $("bnSave" + n).onclick = () => saveBanner(n);
+      $("bnRemove" + n).onclick = () => removeBanner(n);
+      ["bnAtivo","bnBtnUrl","bnUntil"].forEach(id => {
+        $(id + n).addEventListener("input", () => renderBannerPreview(n));
+        $(id + n).addEventListener("change", () => renderBannerPreview(n));
+      });
+      wireBannerUpload(n);
     });
-    wireBannerUpload("bnUpZone", "bnFile", "bnProg", 1920, 700 * 1024, (u) => { bannerImg = u; });
   }
 
   /* ============================================================
